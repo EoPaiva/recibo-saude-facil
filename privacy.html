@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Política de Privacidade — Recibo Saúde Fácil</title>
+  <meta name="description" content="Política de Privacidade da extensão Recibo Saúde Fácil, em conformidade com a LGPD.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%230f766e%22/><text y=%2270%22 x=%2250%22 font-size=%2260%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22sans-serif%22 font-weight=%22bold%22>R</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="brand">
+      <span class="brand-icon">R</span>
+      <span>
+        <span class="brand-name">Recibo Saúde Fácil</span><br>
+        <span class="brand-tagline">Carnê-Leão sem retrabalho</span>
+      </span>
+    </a>
+    <nav class="site-nav">
+      <a href="privacy.html">Privacidade</a>
+      <a href="terms.html">Termos</a>
+      <a href="support.html">Suporte</a>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+<article class="page">
+
+<h1>Política de Privacidade</h1>
+<p class="meta">Última atualização: 22 de maio de 2026 · Versão 1.0 · Aplicável à extensão versão 1.0.0+</p>
+
+<h2>1. Quem somos</h2>
+<p>O <strong>Recibo Saúde Fácil</strong> é uma extensão para o navegador Google Chrome desenvolvida de forma independente por <strong>uPaiva</strong>, voltada a profissionais de saúde autônomos no Brasil. Esta ferramenta <strong>não é oficial</strong> e não possui qualquer vínculo com a Receita Federal do Brasil, o Gov.br, o Mercado Pago ou o WhatsApp.</p>
+<p><strong>Controlador dos dados:</strong> uPaiva<br>
+<strong>E-mail de contato (DPO/Privacidade):</strong> <a href="mailto:suporte@upaiva.com.br">suporte@upaiva.com.br</a></p>
+
+<h2>2. Escopo desta política</h2>
+<p>Esta política descreve <strong>quais dados a extensão trata, onde eles ficam, com quem podem ser compartilhados e quais são os seus direitos</strong> sob a Lei Geral de Proteção de Dados Pessoais (LGPD — Lei nº 13.709/2018).</p>
+<p>A política se aplica exclusivamente ao uso da extensão. Não cobre os sites de terceiros que você visita (Receita Federal, WhatsApp Web etc.), que possuem suas próprias políticas.</p>
+
+<h2>3. Dados tratados pela extensão</h2>
+
+<h3>3.1. Dados que ficam somente no seu navegador (armazenamento local)</h3>
+<p>A extensão usa <code>chrome.storage.local</code> para guardar localmente:</p>
+<ul>
+  <li><strong>Dados do profissional</strong>: nome, profissão, CPF/CNPJ, endereço comercial, telefone, e-mail;</li>
+  <li><strong>Dados de pacientes</strong>: nome, CPF, telefone, e-mail, observações;</li>
+  <li><strong>Atendimentos</strong>: data, serviço, valor, forma de pagamento, status do recibo;</li>
+  <li><strong>Histórico</strong>: importações de planilhas, exportações, log de atividade;</li>
+  <li><strong>Preferências</strong>: consentimento LGPD, mascaramento de CPF, modo escuro;</li>
+  <li><strong>Licença comercial</strong>: código RSF1..., e-mail vinculado, dispositivo ativado.</li>
+</ul>
+<blockquote><strong>Esses dados não saem do seu navegador por padrão.</strong> A extensão não envia conteúdo de pacientes ou atendimentos para servidores próprios em nenhum momento.</blockquote>
+
+<h3>3.2. Dados enviados ao backend (apenas para pagamento e licença)</h3>
+<p>Quando você inicia uma compra de plano pago ou ativa uma licença, os seguintes dados são enviados ao backend hospedado em <code>beautiful-laughter-production-ba79.up.railway.app</code> (operado pela uPaiva via Railway):</p>
+<table>
+  <thead><tr><th>Dado</th><th>Finalidade</th><th>Base legal LGPD</th></tr></thead>
+  <tbody>
+    <tr><td>Nome completo</td><td>Identificar o comprador no Mercado Pago</td><td>Execução de contrato (art. 7º, V)</td></tr>
+    <tr><td>E-mail</td><td>Enviar o código de licença após o pagamento</td><td>Execução de contrato (art. 7º, V)</td></tr>
+    <tr><td>Plano escolhido</td><td>Calcular o valor a cobrar</td><td>Execução de contrato (art. 7º, V)</td></tr>
+    <tr><td><code>deviceId</code> (UUID aleatório gerado localmente)</td><td>Limitar a licença a no máximo 2 dispositivos</td><td>Legítimo interesse (art. 7º, IX)</td></tr>
+    <tr><td><code>deviceLabel</code> (apelido do dispositivo)</td><td>Mostrar ao usuário quais dispositivos estão ativos</td><td>Legítimo interesse (art. 7º, IX)</td></tr>
+    <tr><td>Código de licença</td><td>Validar a ativação</td><td>Execução de contrato (art. 7º, V)</td></tr>
+  </tbody>
+</table>
+<p><strong>O <code>deviceId</code> é um identificador anônimo gerado pela extensão</strong>, não é serial de hardware nem identifica você como pessoa. O backend armazena apenas um hash HMAC desse identificador.</p>
+
+<h3>3.3. Dados tratados por terceiros (sub-operadores)</h3>
+<table>
+  <thead><tr><th>Empresa</th><th>Finalidade</th><th>Dados acessados</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Mercado Pago</strong></td><td>Processar o pagamento</td><td>Nome, e-mail, dados do cartão/PIX</td></tr>
+    <tr><td><strong>Railway</strong></td><td>Hospedar o backend</td><td>Logs técnicos do servidor</td></tr>
+    <tr><td><strong>Supabase</strong></td><td>Banco de dados</td><td>Nome, e-mail, plano, código, hash do dispositivo</td></tr>
+    <tr><td><strong>Resend</strong></td><td>Enviar e-mail com a licença</td><td>Nome, e-mail, código de licença</td></tr>
+  </tbody>
+</table>
+<p>Políticas próprias:
+<a href="https://www.mercadopago.com.br/privacidade" target="_blank" rel="noopener">Mercado Pago</a> ·
+<a href="https://railway.com/legal/privacy" target="_blank" rel="noopener">Railway</a> ·
+<a href="https://supabase.com/privacy" target="_blank" rel="noopener">Supabase</a> ·
+<a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener">Resend</a>.</p>
+
+<h2>4. O que a extensão NÃO faz</h2>
+<p>Para ficar absolutamente claro, a extensão <strong>não</strong>:</p>
+<ul>
+  <li>❌ Lê suas conversas no WhatsApp Web (só captura texto que <strong>você seleciona manualmente</strong>);</li>
+  <li>❌ Coleta sua senha do Gov.br ou Receita Federal;</li>
+  <li>❌ Burla captcha, autenticação ou qualquer mecanismo de segurança oficial;</li>
+  <li>❌ Envia recibos automaticamente — todo envio depende do seu clique no sistema oficial;</li>
+  <li>❌ Envia dados de pacientes para servidores próprios;</li>
+  <li>❌ Vende, compartilha ou monetiza dados pessoais com terceiros;</li>
+  <li>❌ Usa cookies de rastreamento, analytics ou publicidade;</li>
+  <li>❌ Faz fingerprinting do navegador.</li>
+</ul>
+
+<h2>5. Permissões do navegador</h2>
+<table>
+  <thead><tr><th>Permissão</th><th>Por quê</th></tr></thead>
+  <tbody>
+    <tr><td><code>storage</code></td><td>Salvar pacientes, atendimentos e configurações no <code>chrome.storage.local</code></td></tr>
+    <tr><td><code>activeTab</code></td><td>Detectar quando você está na página do Carnê-Leão para oferecer preenchimento</td></tr>
+    <tr><td><code>sidePanel</code></td><td>Mostrar o painel lateral com assistente de atendimento</td></tr>
+    <tr><td><code>cav.receita.fazenda.gov.br</code></td><td>Preencher campos do Carnê-Leão. <strong>Você sempre confere e clica em enviar.</strong></td></tr>
+    <tr><td><code>web.whatsapp.com</code></td><td>Mostrar botão "Criar atendimento" quando você seleciona texto no WhatsApp Web</td></tr>
+    <tr><td><code>beautiful-laughter-production-ba79.up.railway.app</code></td><td>Chamar o backend para criar checkout e ativar licença</td></tr>
+  </tbody>
+</table>
+
+<h2>6. Seus direitos como titular (LGPD art. 18)</h2>
+<p>Você tem direito a, a qualquer momento e gratuitamente:</p>
+<ol>
+  <li><strong>Confirmar a existência</strong> de tratamento dos seus dados;</li>
+  <li><strong>Acessar</strong> os dados que tratamos sobre você;</li>
+  <li><strong>Corrigir</strong> dados incompletos, inexatos ou desatualizados;</li>
+  <li><strong>Anonimizar, bloquear ou eliminar</strong> dados desnecessários;</li>
+  <li><strong>Portabilidade</strong>: exportar seus dados em formato JSON (disponível na aba "Privacidade" da extensão);</li>
+  <li><strong>Eliminar dados</strong> tratados com base no seu consentimento;</li>
+  <li><strong>Informações sobre compartilhamento</strong> com entidades públicas ou privadas;</li>
+  <li><strong>Revogar o consentimento</strong> a qualquer momento.</li>
+</ol>
+<p>Para exercer qualquer direito, envie um e-mail para <a href="mailto:suporte@upaiva.com.br">suporte@upaiva.com.br</a> com o assunto <strong>"LGPD — [seu direito]"</strong>. Respondemos em até <strong>15 dias úteis</strong>.</p>
+
+<h2>7. Retenção e exclusão de dados</h2>
+<ul>
+  <li><strong>Dados locais (no seu navegador):</strong> ficam armazenados enquanto você usar a extensão. Você pode apagar a qualquer momento na aba "Privacidade" → "Apagar todos os dados".</li>
+  <li><strong>Dados do backend (pedidos e licenças):</strong> retidos por <strong>5 anos</strong> após a última atividade da licença, para fins fiscais e de antifraude (Lei nº 8.078/90, art. 27 + LGPD art. 16, II). Após esse período são anonimizados.</li>
+  <li><strong>Desinstalação:</strong> ao desinstalar a extensão, todos os dados locais são removidos pelo próprio Chrome.</li>
+</ul>
+
+<h2>8. Segurança</h2>
+<p>Adotamos medidas técnicas e organizacionais para proteger seus dados:</p>
+<ul>
+  <li>Comunicação com o backend somente via <strong>HTTPS (TLS 1.2+)</strong>;</li>
+  <li><strong>Token do Mercado Pago</strong> fica apenas no servidor, nunca na extensão;</li>
+  <li><strong>Chave privada de licença</strong> (ECDSA P-256) fica apenas no servidor;</li>
+  <li><strong>Dispositivos</strong> são armazenados como hash HMAC, não como ID puro;</li>
+  <li><strong>Webhook</strong> do Mercado Pago é validado por assinatura;</li>
+  <li><strong>Rate limit</strong> em checkout, webhook e ativação;</li>
+  <li><strong>CPF mascarado por padrão</strong> na interface (você precisa clicar para revelar);</li>
+  <li>Banco de dados com <strong>Row Level Security</strong> habilitado.</li>
+</ul>
+
+<h2>9. Menores de idade</h2>
+<p>A extensão é voltada a <strong>profissionais de saúde</strong> e não é direcionada a menores de 18 anos. Não tratamos dados pessoais de menores intencionalmente. Se um responsável identificar que dados de menor foram inseridos por engano, pode solicitar exclusão por <a href="mailto:suporte@upaiva.com.br">suporte@upaiva.com.br</a>.</p>
+
+<h2>10. Transferência internacional de dados</h2>
+<p>Os serviços terceirizados (Railway, Supabase, Resend, Mercado Pago) podem armazenar dados em servidores fora do Brasil. Todos esses operadores aderem a padrões internacionais de segurança e à LGPD por meio de cláusulas contratuais padrão (LGPD art. 33, II).</p>
+
+<h2>11. Cookies e tecnologias similares</h2>
+<p>A extensão <strong>não usa cookies</strong>. Não há analytics, pixel de rastreamento, fingerprinting ou tecnologias de identificação cruzada.</p>
+<p>O único identificador persistente é o <code>deviceId</code> (UUID aleatório gerado localmente), usado apenas para limitar o número de dispositivos por licença.</p>
+
+<h2>12. Alterações nesta política</h2>
+<p>Esta política pode ser atualizada. A versão e a data no topo do documento indicam a última revisão. Mudanças relevantes serão comunicadas via:</p>
+<ol>
+  <li>Aviso dentro da extensão (banner na aba "Privacidade");</li>
+  <li>E-mail aos titulares de licença ativa.</li>
+</ol>
+
+<h2>13. Contato e Encarregado (DPO)</h2>
+<p><strong>uPaiva</strong> — Encarregado de Proteção de Dados<br>
+<strong>E-mail:</strong> <a href="mailto:suporte@upaiva.com.br">suporte@upaiva.com.br</a><br>
+<strong>Resposta:</strong> até 15 dias úteis</p>
+<p>Para reclamações que não conseguimos resolver, você também pode procurar a <strong>Autoridade Nacional de Proteção de Dados (ANPD)</strong> em <a href="https://www.gov.br/anpd" target="_blank" rel="noopener">https://www.gov.br/anpd</a>.</p>
+
+</article>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>Recibo Saúde Fácil — Ferramenta independente, não oficial.</p>
+    <p>
+      <a href="privacy.html">Privacidade</a> ·
+      <a href="terms.html">Termos</a> ·
+      <a href="support.html">Suporte</a> ·
+      <a href="mailto:suporte@upaiva.com.br">suporte@upaiva.com.br</a>
+    </p>
+    <p>© 2026 uPaiva. Receita Federal, Carnê-Leão, Gov.br, WhatsApp e Mercado Pago são marcas dos respectivos titulares.</p>
+  </div>
+</footer>
+
+</body>
+</html>
